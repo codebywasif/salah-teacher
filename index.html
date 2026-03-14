@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Salah Mat 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-light: #5eead4;
+    --teal-dark: #0f766e;
+    --gold: #f59e0b;
+    --gold-light: #fde68a;
+    --cream: #fefce8;
+    --sky: #e0f2fe;
+    --night: #0c1445;
+    --purple: #7c3aed;
+    --pink: #ec4899;
+    --green: #22c55e;
+    --orange: #f97316;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Baloo 2', cursive;
+    background: linear-gradient(135deg, #0c1445 0%, #1e3a5f 40%, #0d4a3e 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    animation: twinkle var(--dur, 2s) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to { opacity: 0.9; transform: scale(1.2); }
+  }
+
+  .moon {
+    position: fixed; top: 20px; right: 30px;
+    width: 70px; height: 70px;
+    background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #fbbf24, 0 0 60px #f59e0b44;
+    animation: moonGlow 3s ease-in-out infinite alternate;
+    z-index: 1;
+  }
+  .moon::after {
+    content: '';
+    position: absolute; top: 8px; right: 8px;
+    width: 45px; height: 45px;
+    background: #1e3a5f;
+    border-radius: 50%;
+  }
+  @keyframes moonGlow {
+    from { box-shadow: 0 0 20px #fbbf24, 0 0 40px #f59e0b44; }
+    to { box-shadow: 0 0 40px #fbbf24, 0 0 80px #f59e0b66; }
+  }
+
+  /* Screens */
+  .screen { display: none; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+  /* ===== HOME SCREEN ===== */
+  #home {
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    justify-content: center;
+  }
+
+  .app-title {
+    text-align: center;
+    margin-bottom: 10px;
+    animation: floatIn 0.8s ease-out;
+  }
+  .app-title .arabic {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 2.8rem;
+    color: #fde68a;
+    display: block;
+    text-shadow: 0 0 20px #f59e0b88;
+    line-height: 1.4;
+  }
+  .app-title h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .app-title .subtitle {
+    font-size: 1rem;
+    color: #5eead4;
+    margin-top: 4px;
+  }
+
+  .mat-graphic {
+    width: 200px;
+    height: 110px;
+    margin: 16px auto;
+    position: relative;
+    animation: floatAnim 3s ease-in-out infinite;
+  }
+  @keyframes floatAnim {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .mat-body {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #0d9488, #0f766e);
+    border-radius: 18px;
+    border: 3px solid #fbbf24;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 0 1px #fde68a44 inset;
+  }
+  .mat-arch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 70px; height: 60px;
+    border: 3px solid #fde68a;
+    border-radius: 35px 35px 0 0;
+    border-bottom: none;
+  }
+  .mat-arch::after {
+    content: '★';
+    position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+    color: #fde68a; font-size: 14px;
+  }
+  .mat-lines {
+    position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px;
+  }
+  .mat-line {
+    width: 30px; height: 2px;
+    background: #fde68a99;
+    border-radius: 2px;
+  }
+
+  .salah-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 8px;
+    animation: floatIn 0.8s ease-out 0.2s both;
+  }
+
+  .salah-btn {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 18px 12px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+  .salah-btn:hover, .salah-btn:active {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--card-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px var(--card-glow);
+    background: rgba(255,255,255,0.14);
+  }
+  .salah-btn .emoji { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+  .salah-btn .name { font-size: 1.15rem; font-weight: 700; }
+  .salah-btn .arabic-name {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1rem;
+    color: var(--card-color);
+    margin-top: 2px;
+    display: block;
+  }
+  .salah-btn .rakats {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+  .salah-btn .badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--card-color);
+    color: #fff;
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== PRAYER SCREEN ===== */
+  #prayer {
+    min-height: 100vh;
+    width: 100%;
+    padding: 0;
+    position: relative;
+    z-index: 2;
+    background: transparent;
+  }
+
+  .prayer-header {
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    padding: 14px 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .prayer-title-area { text-align: center; }
+  .prayer-name-display { font-size: 1.4rem; font-weight: 800; color: white; }
+  .prayer-progress-text { font-size: 0.8rem; color: #5eead4; }
+
+  .rakat-dots {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .rakat-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    transition: all 0.3s;
+  }
+  .rakat-dot.done { background: #5eead4; border-color: #5eead4; }
+  .rakat-dot.current { background: #fbbf24; border-color: #fbbf24; transform: scale(1.3); }
+
+  /* Step display */
+  .step-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 100px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .step-label {
+    background: rgba(245,158,11,0.2);
+    border: 1px solid rgba(245,158,11,0.4);
+    color: #fde68a;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    margin-top: 10px;
+  }
+
+  .posture-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    padding: 28px 24px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    animation: cardSlideIn 0.4s ease-out;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  @keyframes cardSlideIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .posture-figure {
+    font-size: 7rem;
+    line-height: 1;
+    margin: 0 auto 16px;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+    animation: poseAnim 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes poseAnim {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  .posture-name {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .posture-arabic {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.6rem;
+    color: #fde68a;
+    margin-bottom: 14px;
+    display: block;
+    text-shadow: 0 0 15px #f59e0b66;
+  }
+
+  .posture-instruction {
+    background: rgba(13,148,136,0.2);
+    border: 1px solid rgba(13,148,136,0.4);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .posture-instruction p {
+    font-size: 1rem;
+    color: #e0f2fe;
+    line-height: 1.6;
+  }
+
+  .dua-box {
+    background: rgba(124,58,237,0.2);
+    border: 1.5px solid rgba(124,58,237,0.4);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .dua-label {
+    font-size: 0.75rem;
+    color: #c4b5fd;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .dua-arabic {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.5rem;
+    color: #fde68a;
+    line-height: 1.8;
+    direction: rtl;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .dua-transliteration {
+    font-style: italic;
+    color: #a5f3fc;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+  .dua-translation {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* Count indicator */
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .count-dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; }
+
+  /* Navigation */
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(12,20,69,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px 20px;
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn.prev {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.2);
+  }
+  .nav-btn.prev:hover { background: rgba(255,255,255,0.18); }
+  .nav-btn.next {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+    box-shadow: 0 4px 20px rgba(13,148,136,0.5);
+  }
+  .nav-btn.next:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(13,148,136,0.6); }
+  .nav-btn.finish {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 0 4px 20px rgba(245,158,11,0.5);
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+  /* ===== COMPLETE SCREEN ===== */
+  #complete {
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+    justify-content: center;
+    text-align: center;
+  }
+  .star-burst {
+    font-size: 5rem;
+    animation: starBurst 0.6s ease-out, floatAnim 3s ease-in-out 0.6s infinite;
+    display: block;
+    margin-bottom: 10px;
+  }
+  @keyframes starBurst {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    70% { transform: scale(1.3) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .complete-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 0 0 30px rgba(245,158,11,0.5);
+  }
+  .complete-arabic {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 2rem;
+    color: #fde68a;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .complete-msg {
+    font-size: 1.1rem;
+    color: #a5f3fc;
+    max-width: 300px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+  }
+  .confetti-row {
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin-bottom: 30px;
+    animation: bounce 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+  }
+  .action-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; }
+  .action-btn {
+    padding: 16px;
+    border-radius: 18px;
+    border: none;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .action-btn.primary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 0 6px 20px rgba(245,158,11,0.4);
+  }
+  .action-btn.secondary {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.2);
+  }
+  .action-btn:hover { transform: translateY(-3px); }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Progress bar */
+  .progress-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5eead4, #0d9488);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .tip-box {
+    background: rgba(245,158,11,0.1);
+    border: 1px dashed rgba(245,158,11,0.4);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #fde68a;
+    text-align: left;
+  }
+  .tip-box::before { content: '💡 '; }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+
+<!-- ===== HOME SCREEN ===== -->
+<div id="home" class="screen active">
+  <div class="app-title">
+    <span class="arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+    <h1>My Salah Mat 🕌</h1>
+    <p class="subtitle">Learn to pray with me!</p>
+  </div>
+
+  <div class="mat-graphic">
+    <div class="mat-body">
+      <div class="mat-arch"></div>
+      <div class="mat-lines">
+        <div class="mat-line"></div>
+        <div class="mat-line"></div>
+        <div class="mat-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="salah-grid">
+    <div class="salah-btn" style="--card-color:#5eead4;--card-glow:#5eead444;" onclick="startSalah('fajr')">
+      <span class="emoji">🌅</span>
+      <span class="name">Fajr</span>
+      <span class="arabic-name">فجر</span>
+      <div class="badge">2</div>
+      <div class="rakats">2 Rakats • Dawn</div>
+    </div>
+    <div class="salah-btn" style="--card-color:#fbbf24;--card-glow:#fbbf2444;" onclick="startSalah('dhuhr')">
+      <span class="emoji">☀️</span>
+      <span class="name">Dhuhr</span>
+      <span class="arabic-name">ظهر</span>
+      <div class="badge">4</div>
+      <div class="rakats">4 Rakats • Noon</div>
+    </div>
+    <div class="salah-btn" style="--card-color:#fb923c;--card-glow:#fb923c44;" onclick="startSalah('asr')">
+      <span class="emoji">🌤️</span>
+      <span class="name">Asr</span>
+      <span class="arabic-name">عصر</span>
+      <div class="badge">4</div>
+      <div class="rakats">4 Rakats • Afternoon</div>
+    </div>
+    <div class="salah-btn" style="--card-color:#c084fc;--card-glow:#c084fc44;" onclick="startSalah('maghrib')">
+      <span class="emoji">🌇</span>
+      <span class="name">Maghrib</span>
+      <span class="arabic-name">مغرب</span>
+      <div class="badge">3</div>
+      <div class="rakats">3 Rakats • Sunset</div>
+    </div>
+    <div class="salah-btn" style="--card-color:#60a5fa;--card-glow:#60a5fa44;grid-column:1/-1;" onclick="startSalah('isha')">
+      <span class="emoji">🌙</span>
+      <span class="name">Isha</span>
+      <span class="arabic-name">عشاء</span>
+      <div class="badge">4</div>
+      <div class="rakats">4 Rakats • Night</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRAYER SCREEN ===== -->
+<div id="prayer" class="screen">
+  <div class="prayer-header">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="prayer-title-area">
+      <div class="prayer-name-display" id="prayerNameDisplay"></div>
+      <div class="prayer-progress-text" id="progressText"></div>
+      <div class="progress-track" style="width:160px;margin-top:5px;">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="rakat-dots" id="rakatDots"></div>
+  </div>
+
+  <div class="step-container" id="stepContainer"></div>
+
+  <div class="nav-bar">
+    <button class="nav-btn prev" id="prevBtn" onclick="prevStep()">◀ Back</button>
+    <button class="nav-btn next" id="nextBtn" onclick="nextStep()">Next ▶</button>
+  </div>
+</div>
+
+<!-- ===== COMPLETE SCREEN ===== -->
+<div id="complete" class="screen">
+  <span class="star-burst">⭐</span>
+  <h2 class="complete-title">MashaAllah!</h2>
+  <span class="complete-arabic">ما شاء الله</span>
+  <div class="confetti-row">🎉🌙✨🎊⭐</div>
+  <p class="complete-msg" id="completeMsg">You completed your Salah! Allah is so pleased with you. Keep praying every day!</p>
+  <div class="action-btns">
+    <button class="action-btn primary" onclick="goHome()">🕌 Pray Another Salah</button>
+    <button class="action-btn secondary" onclick="replaySalah()">🔁 Pray Again</button>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+
+const STEPS = {
+  niyyah: {
+    name: "Niyyah", arabic: "نِيَّة",
+    emoji: "🤲",
+    instruction: "Stand straight facing the Qibla (towards Makkah). Make your intention in your heart that you are going to pray.",
+    dua: { arabic: "نَوَيْتُ أَنْ أُصَلِّيَ", trans: "Nawaitu an usalli", meaning: "I intend to pray..." },
+    tip: "You don't need to say Niyyah out loud — just think it in your heart!"
+  },
+  takbir: {
+    name: "Takbiratul Ihram", arabic: "تَكْبِيرُ الإِحْرَام",
+    emoji: "🙌",
+    instruction: "Raise both hands up to your earlobes. Your palms should face forward. Then say Allahu Akbar!",
+    dua: { arabic: "اللَّهُ أَكْبَرُ", trans: "Allahu Akbar", meaning: "Allah is the Greatest" },
+    tip: "This is how we 'enter' the prayer — like knocking on Allah's door!"
+  },
+  qiyam: {
+    name: "Qiyam – Standing", arabic: "قِيَام",
+    emoji: "🧍",
+    instruction: "Stand up straight. Place your right hand over your left hand on your chest. Look down towards the place of sujood.",
+    dua: { arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ", trans: "Subhanakallahumma wa bihamdik", meaning: "Glory be to You, O Allah, and praise be to You" },
+    tip: "This opening dua is called Thana — we say it quietly just at the start!"
+  },
+  surah_fatiha: {
+    name: "Surah Al-Fatiha", arabic: "سُورَةُ الْفَاتِحَة",
+    emoji: "📖",
+    instruction: "Recite Surah Al-Fatiha. This is the most important surah and is recited in every rakat!",
+    dua: { arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ", trans: "Bismillahir-rahmanir-rahim...", meaning: "In the name of Allah, the Most Gracious, the Most Merciful. All praise is for Allah, Lord of all worlds..." },
+    tip: "Say Ameen quietly after finishing Surah Fatiha!"
+  },
+  surah_extra: {
+    name: "Short Surah", arabic: "سُورَة",
+    emoji: "📿",
+    instruction: "In the first two rakats, recite a short Surah after Al-Fatiha. You can recite Surah Al-Ikhlas!",
+    dua: { arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", trans: "Qul huwal-lahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan ahad.", meaning: "Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born. Nor is there to Him any equivalent." },
+    tip: "Surah Al-Ikhlas is like reading 1/3 of the Quran — it's special!"
+  },
+  ruku: {
+    name: "Ruku – Bowing", arabic: "رُكُوع",
+    emoji: "🫳",
+    instruction: "Say Allahu Akbar and bend forward. Put your hands on your knees. Keep your back flat like a table! Your head should be level with your back.",
+    dua: { arabic: "سُبْحَانَ رَبِّيَ الْعَظِيمِ", trans: "Subhana Rabbiyal-Azeem", meaning: "Glory be to my Lord, the Most Great" },
+    tip: "Say this at least 3 times in ruku!"
+  },
+  qawma: {
+    name: "Standing after Ruku", arabic: "قَوْمَة",
+    emoji: "🧍",
+    instruction: "Stand back up straight. Say Sami Allahu as you rise. Then say Rabbana lakal hamd when you're fully standing.",
+    dua: { arabic: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ", trans: "Sami Allahu liman hamidah. Rabbana lakal hamd.", meaning: "Allah hears those who praise Him. Our Lord, all praise is for You." },
+    tip: "This short standing is called I'tidal — we pause here briefly."
+  },
+  sujood1: {
+    name: "First Sujood – Prostration", arabic: "سُجُود",
+    emoji: "🙇",
+    instruction: "Go down and place your forehead, nose, both palms, both knees, and toes on the ground. This is the closest you can be to Allah!",
+    dua: { arabic: "سُبْحَانَ رَبِّيَ الأَعْلَى", trans: "Subhana Rabbiyal-A'la", meaning: "Glory be to my Lord, the Most High" },
+    tip: "Say this at least 3 times. You have 7 body parts touching the ground!"
+  },
+  jalsa: {
+    name: "Sitting between Sujoods", arabic: "جَلْسَة",
+    emoji: "🧘",
+    instruction: "Sit up from sujood. Sit on your left foot with your right foot upright. Rest your hands on your knees.",
+    dua: { arabic: "رَبِّ اغْفِرْ لِي", trans: "Rabbighfir li", meaning: "My Lord, forgive me" },
+    tip: "Say this while sitting between the two sujoods!"
+  },
+  sujood2: {
+    name: "Second Sujood", arabic: "سُجُود",
+    emoji: "🙇",
+    instruction: "Go back down for a second sujood, just like the first one. Say Subhana Rabbiyal A'la again.",
+    dua: { arabic: "سُبْحَانَ رَبِّيَ الأَعْلَى", trans: "Subhana Rabbiyal-A'la", meaning: "Glory be to my Lord, the Most High" },
+    tip: "One full rakat = standing → ruku → 2 sujoods!"
+  },
+  tashahhud: {
+    name: "Tashahhud – Sitting", arabic: "تَشَهُّد",
+    emoji: "☝️",
+    instruction: "Sit after the 2nd rakat (or last rakat). Sit on your left foot, right foot upright. Raise your right index finger when saying the shahada.",
+    dua: { arabic: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ", trans: "At-tahiyyatu lillahi was-salawatu wat-tayyibat...", meaning: "All greetings, prayers and good deeds are for Allah..." },
+    tip: "Point your finger when you say Ash-hadu an la ilaha illallah!"
+  },
+  durood: {
+    name: "Durood Ibrahim", arabic: "صَلَوَات",
+    emoji: "💚",
+    instruction: "After Tashahhud in the last sitting, send blessings upon the Prophet Muhammad ﷺ.",
+    dua: { arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", trans: "Allahumma salli ala Muhammad wa ala ali Muhammad", meaning: "O Allah, send blessings upon Muhammad and upon the family of Muhammad" },
+    tip: "We love Prophet Muhammad ﷺ and send him salaam!"
+  },
+  dua_qunoot_fajr: {
+    name: "Dua Qunoot (Fajr)", arabic: "دُعَاء الْقُنُوت",
+    emoji: "🤲",
+    instruction: "In Fajr, after rising from ruku in the second rakat, raise your hands and make this special dua.",
+    dua: { arabic: "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ", trans: "Allahummahdini fiman hadayt", meaning: "O Allah, guide me among those You have guided" },
+    tip: "Qunoot is a special dua only in Fajr prayer!"
+  },
+  salam: {
+    name: "Salaam – Ending the Prayer", arabic: "سَلَام",
+    emoji: "😊",
+    instruction: "Turn your head to the RIGHT and say As-salamu alaykum wa rahmatullah. Then turn to the LEFT and say it again. Your prayer is complete! 🎉",
+    dua: { arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ", trans: "As-salamu alaykum wa rahmatullah", meaning: "Peace be upon you and the mercy of Allah" },
+    tip: "You are sending salaam to the angels that write your good deeds!"
+  }
+};
+
+// Define each salah as a flat sequence of steps with rakat info
+const SALAHS = {
+  fajr: {
+    name: "Fajr Prayer", arabic: "صلاة الفجر", emoji: "🌅", rakats: 2,
+    steps: [
+      { ...STEPS.niyyah, label: "Before You Begin" },
+      { ...STEPS.takbir, label: "Start of Salah" },
+      // Rakat 1
+      { ...STEPS.qiyam, label: "Rakat 1", rakatNum: 1 },
+      { ...STEPS.surah_fatiha, label: "Rakat 1" },
+      { ...STEPS.surah_extra, label: "Rakat 1" },
+      { ...STEPS.ruku, label: "Rakat 1" },
+      { ...STEPS.qawma, label: "Rakat 1" },
+      { ...STEPS.sujood1, label: "Rakat 1" },
+      { ...STEPS.jalsa, label: "Rakat 1" },
+      { ...STEPS.sujood2, label: "Rakat 1", note: "End of Rakat 1 ✅" },
+      // Rakat 2
+      { ...STEPS.qiyam, label: "Rakat 2", rakatNum: 2 },
+      { ...STEPS.surah_fatiha, label: "Rakat 2" },
+      { ...STEPS.surah_extra, label: "Rakat 2" },
+      { ...STEPS.ruku, label: "Rakat 2" },
+      { ...STEPS.qawma, label: "Rakat 2" },
+      { ...STEPS.dua_qunoot_fajr, label: "Rakat 2 – Special" },
+      { ...STEPS.sujood1, label: "Rakat 2" },
+      { ...STEPS.jalsa, label: "Rakat 2" },
+      { ...STEPS.sujood2, label: "Rakat 2" },
+      // Final
+      { ...STEPS.tashahhud, label: "Final Sitting" },
+      { ...STEPS.durood, label: "Final Sitting" },
+      { ...STEPS.salam, label: "Complete! 🎉" }
+    ]
+  },
+  dhuhr: {
+    name: "Dhuhr Prayer", arabic: "صلاة الظهر", emoji: "☀️", rakats: 4,
+    steps: buildFourRakatSteps("Dhuhr")
+  },
+  asr: {
+    name: "Asr Prayer", arabic: "صلاة العصر", emoji: "🌤️", rakats: 4,
+    steps: buildFourRakatSteps("Asr")
+  },
+  maghrib: {
+    name: "Maghrib Prayer", arabic: "صلاة المغرب", emoji: "🌇", rakats: 3,
+    steps: buildThreeRakatSteps()
+  },
+  isha: {
+    name: "Isha Prayer", arabic: "صلاة العشاء", emoji: "🌙", rakats: 4,
+    steps: buildFourRakatSteps("Isha")
+  }
+};
+
+function buildFourRakatSteps(salahName) {
+  return [
+    { ...STEPS.niyyah, label: "Before You Begin" },
+    { ...STEPS.takbir, label: "Start of Salah" },
+    // R1
+    { ...STEPS.qiyam, label: "Rakat 1", rakatNum: 1 },
+    { ...STEPS.surah_fatiha, label: "Rakat 1" },
+    { ...STEPS.surah_extra, label: "Rakat 1" },
+    { ...STEPS.ruku, label: "Rakat 1" },
+    { ...STEPS.qawma, label: "Rakat 1" },
+    { ...STEPS.sujood1, label: "Rakat 1" },
+    { ...STEPS.jalsa, label: "Rakat 1" },
+    { ...STEPS.sujood2, label: "Rakat 1" },
+    // R2
+    { ...STEPS.qiyam, label: "Rakat 2", rakatNum: 2 },
+    { ...STEPS.surah_fatiha, label: "Rakat 2" },
+    { ...STEPS.surah_extra, label: "Rakat 2" },
+    { ...STEPS.ruku, label: "Rakat 2" },
+    { ...STEPS.qawma, label: "Rakat 2" },
+    { ...STEPS.sujood1, label: "Rakat 2" },
+    { ...STEPS.jalsa, label: "Rakat 2" },
+    { ...STEPS.sujood2, label: "Rakat 2" },
+    // Middle tashahhud
+    { ...STEPS.tashahhud, label: "Sitting after Rakat 2", note: "First Tashahhud (short sitting)" },
+    // R3
+    { ...STEPS.qiyam, label: "Rakat 3", rakatNum: 3 },
+    { ...STEPS.surah_fatiha, label: "Rakat 3" },
+    { ...STEPS.ruku, label: "Rakat 3" },
+    { ...STEPS.qawma, label: "Rakat 3" },
+    { ...STEPS.sujood1, label: "Rakat 3" },
+    { ...STEPS.jalsa, label: "Rakat 3" },
+    { ...STEPS.sujood2, label: "Rakat 3" },
+    // R4
+    { ...STEPS.qiyam, label: "Rakat 4", rakatNum: 4 },
+    { ...STEPS.surah_fatiha, label: "Rakat 4" },
+    { ...STEPS.ruku, label: "Rakat 4" },
+    { ...STEPS.qawma, label: "Rakat 4" },
+    { ...STEPS.sujood1, label: "Rakat 4" },
+    { ...STEPS.jalsa, label: "Rakat 4" },
+    { ...STEPS.sujood2, label: "Rakat 4" },
+    // Final
+    { ...STEPS.tashahhud, label: "Final Sitting" },
+    { ...STEPS.durood, label: "Final Sitting" },
+    { ...STEPS.salam, label: "Complete! 🎉" }
+  ];
+}
+
+function buildThreeRakatSteps() {
+  return [
+    { ...STEPS.niyyah, label: "Before You Begin" },
+    { ...STEPS.takbir, label: "Start of Salah" },
+    // R1
+    { ...STEPS.qiyam, label: "Rakat 1", rakatNum: 1 },
+    { ...STEPS.surah_fatiha, label: "Rakat 1" },
+    { ...STEPS.surah_extra, label: "Rakat 1" },
+    { ...STEPS.ruku, label: "Rakat 1" },
+    { ...STEPS.qawma, label: "Rakat 1" },
+    { ...STEPS.sujood1, label: "Rakat 1" },
+    { ...STEPS.jalsa, label: "Rakat 1" },
+    { ...STEPS.sujood2, label: "Rakat 1" },
+    // R2
+    { ...STEPS.qiyam, label: "Rakat 2", rakatNum: 2 },
+    { ...STEPS.surah_fatiha, label: "Rakat 2" },
+    { ...STEPS.surah_extra, label: "Rakat 2" },
+    { ...STEPS.ruku, label: "Rakat 2" },
+    { ...STEPS.qawma, label: "Rakat 2" },
+    { ...STEPS.sujood1, label: "Rakat 2" },
+    { ...STEPS.jalsa, label: "Rakat 2" },
+    { ...STEPS.sujood2, label: "Rakat 2" },
+    // First tashahhud
+    { ...STEPS.tashahhud, label: "Sitting after Rakat 2", note: "First Tashahhud (short sitting)" },
+    // R3
+    { ...STEPS.qiyam, label: "Rakat 3", rakatNum: 3 },
+    { ...STEPS.surah_fatiha, label: "Rakat 3" },
+    { ...STEPS.ruku, label: "Rakat 3" },
+    { ...STEPS.qawma, label: "Rakat 3" },
+    { ...STEPS.sujood1, label: "Rakat 3" },
+    { ...STEPS.jalsa, label: "Rakat 3" },
+    { ...STEPS.sujood2, label: "Rakat 3" },
+    // Final
+    { ...STEPS.tashahhud, label: "Final Sitting" },
+    { ...STEPS.durood, label: "Final Sitting" },
+    { ...STEPS.salam, label: "Complete! 🎉" }
+  ];
+}
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let currentSalah = null;
+let currentStepIdx = 0;
+
+// ─────────────────────────────────────────────
+// STARS
+// ─────────────────────────────────────────────
+(function createStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --dur:${Math.random()*3+1.5}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    container.appendChild(s);
+  }
+})();
+
+// ─────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startSalah(salahKey) {
+  currentSalah = SALAHS[salahKey];
+  currentStepIdx = 0;
+  document.getElementById('prayerNameDisplay').textContent = currentSalah.emoji + ' ' + currentSalah.name;
+  renderRakatDots();
+  renderStep();
+  showScreen('prayer');
+}
+
+function goHome() {
+  showScreen('home');
+}
+
+function replaySalah() {
+  currentStepIdx = 0;
+  renderRakatDots();
+  renderStep();
+  showScreen('prayer');
+}
+
+function prevStep() {
+  if (currentStepIdx > 0) {
+    currentStepIdx--;
+    renderStep();
+  }
+}
+
+function nextStep() {
+  const steps = currentSalah.steps;
+  if (currentStepIdx < steps.length - 1) {
+    currentStepIdx++;
+    renderStep();
+  } else {
+    // Done!
+    document.getElementById('completeMsg').textContent =
+      `MashaAllah! You completed ${currentSalah.name}! 🌙 Allah is so pleased with you. Keep praying every day — you're becoming a great Muslim!`;
+    showScreen('complete');
+  }
+}
+
+// ─────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────
+function renderRakatDots() {
+  const container = document.getElementById('rakatDots');
+  const rakats = currentSalah.rakats;
+  container.innerHTML = '';
+  for (let i = 1; i <= rakats; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'rakat-dot';
+    dot.id = `rdot-${i}`;
+    container.appendChild(dot);
+  }
+}
+
+function updateRakatDots() {
+  const steps = currentSalah.steps;
+  const rakats = currentSalah.rakats;
+  // Figure out current rakat
+  let currentRakat = 1;
+  for (let i = 0; i <= currentStepIdx; i++) {
+    if (steps[i].rakatNum) currentRakat = steps[i].rakatNum;
+  }
+  for (let i = 1; i <= rakats; i++) {
+    const dot = document.getElementById(`rdot-${i}`);
+    if (!dot) continue;
+    dot.className = 'rakat-dot';
+    if (i < currentRakat) dot.classList.add('done');
+    else if (i === currentRakat) dot.classList.add('current');
+  }
+}
+
+function renderStep() {
+  const steps = currentSalah.steps;
+  const step = steps[currentStepIdx];
+  const total = steps.length;
+  const pct = Math.round((currentStepIdx / (total - 1)) * 100);
+
+  document.getElementById('progressText').textContent = `Step ${currentStepIdx + 1} of ${total}`;
+  document.getElementById('progressFill').style.width = pct + '%';
+  updateRakatDots();
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  prevBtn.disabled = currentStepIdx === 0;
+
+  const isLast = currentStepIdx === total - 1;
+  nextBtn.textContent = isLast ? "Finish 🎉" : "Next ▶";
+  nextBtn.className = 'nav-btn ' + (isLast ? 'finish' : 'next');
+
+  const container = document.getElementById('stepContainer');
+  container.innerHTML = `
+    <div class="step-label">${step.label || ''}</div>
+    <div class="posture-card">
+      <span class="posture-figure">${step.emoji}</span>
+      <div class="posture-name">${step.name}</div>
+      <span class="posture-arabic">${step.arabic}</span>
+      ${step.note ? `<div class="count-badge"><div class="count-dot"></div>${step.note}</div>` : ''}
+      <div class="posture-instruction"><p>${step.instruction}</p></div>
+      ${step.dua ? `
+        <div class="dua-box">
+          <div class="dua-label">What to say 🗣️</div>
+          <span class="dua-arabic">${step.dua.arabic}</span>
+          <div class="dua-transliteration">${step.dua.trans}</div>
+          <div class="dua-translation">${step.dua.meaning}</div>
+        </div>
+      ` : ''}
+      ${step.tip ? `<div class="tip-box">${step.tip}</div>` : ''}
+    </div>
+  `;
+
+  // Scroll to top of step
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
